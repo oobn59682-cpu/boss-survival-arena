@@ -1,4 +1,9 @@
-const { getStore } = require('@netlify/blobs');
+let getStore = null;
+try {
+  ({ getStore } = require('@netlify/blobs'));
+} catch (_error) {
+  getStore = null;
+}
 
 const STORE_NAME = 'boss-survival-arena';
 const SCORES_KEY = 'scores-v1';
@@ -6,6 +11,7 @@ const MAX_STORED_SCORES = 500;
 const MAX_RETURNED_SCORES = 200;
 const MAX_NAME_LENGTH = 20;
 const MAX_TEAM_MEMBERS = 4;
+const MEMORY_STORE_KEY = '__BOSS_SURVIVAL_SCORES__';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -98,20 +104,62 @@ function sortScores(scores) {
   });
 }
 
+function getOptionalBlobsConfig() {
+  const siteID = String(
+    process.env.BLOBS_SITE_ID
+    || process.env.NETLIFY_SITE_ID
+    || process.env.SITE_ID
+    || ''
+  ).trim();
+  const token = String(
+    process.env.BLOBS_TOKEN
+    || process.env.NETLIFY_AUTH_TOKEN
+    || process.env.NETLIFY_API_TOKEN
+    || ''
+  ).trim();
+
+  if (!siteID || !token) return null;
+  return { siteID, token };
+}
+
+function createScoresStore() {
+  if (typeof getStore !== 'function') return null;
+  const auth = getOptionalBlobsConfig();
+  if (auth) {
+    return getStore(STORE_NAME, auth);
+  }
+  return getStore(STORE_NAME);
+}
+
 async function loadScores(store) {
+  if (!store) {
+    const raw = globalThis[MEMORY_STORE_KEY];
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map(normalizeScore);
+    } catch (_error) {
+      return [];
+    }
+  }
+
   try {
     const raw = await store.get(SCORES_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     return parsed.map(normalizeScore);
-  } catch (error) {
-    console.warn('Failed loading scores from blob store:', error);
+  } catch (_error) {
     return [];
   }
 }
 
 async function saveScores(store, scores) {
+  if (!store) {
+    globalThis[MEMORY_STORE_KEY] = JSON.stringify(scores);
+    return;
+  }
   await store.set(SCORES_KEY, JSON.stringify(scores));
 }
 
@@ -155,39 +203,49 @@ exports.handler = async (event) => {
     };
   }
 
-  const store = getStore(STORE_NAME);
-
-  if (event.httpMethod === 'GET') {
-    const mode = sanitizeMode(event.queryStringParameters && event.queryStringParameters.mode);
-    const modeSpecified = String((event.queryStringParameters && event.queryStringParameters.mode) || '').trim().length > 0;
-    let scores = sortScores(await loadScores(store));
-    if (modeSpecified) {
-      scores = scores.filter((entry) => entry.mode === mode);
-    }
-    scores = scores.slice(0, MAX_RETURNED_SCORES);
-    return json(200, scores);
+  let store = null;
+  try {
+    store = createScoresStore();
+  } catch (_error) {
+    store = null;
   }
 
-  if (event.httpMethod === 'POST') {
-    let parsedBody;
-    try {
-      parsedBody = JSON.parse(event.body || '{}');
-    } catch (_error) {
-      return json(400, { error: 'Invalid JSON body.' });
+  try {
+    if (event.httpMethod === 'GET') {
+      const mode = sanitizeMode(event.queryStringParameters && event.queryStringParameters.mode);
+      const modeSpecified = String((event.queryStringParameters && event.queryStringParameters.mode) || '').trim().length > 0;
+      let scores = sortScores(await loadScores(store));
+      if (modeSpecified) {
+        scores = scores.filter((entry) => entry.mode === mode);
+      }
+      scores = scores.slice(0, MAX_RETURNED_SCORES);
+      return json(200, scores);
     }
 
-    const incoming = normalizeScore(parsedBody);
-    if (incoming.time <= 0) {
-      return json(400, { error: 'Score time must be greater than zero.' });
+    if (event.httpMethod === 'POST') {
+      let parsedBody;
+      try {
+        parsedBody = JSON.parse(event.body || '{}');
+      } catch (_error) {
+        return json(400, { error: 'Invalid JSON body.' });
+      }
+
+      const incoming = normalizeScore(parsedBody);
+      if (incoming.time <= 0) {
+        return json(400, { error: 'Score time must be greater than zero.' });
+      }
+
+      const currentScores = await loadScores(store);
+      const mergedScores = upsertTeamScore(currentScores, incoming);
+      const nextScores = sortScores(mergedScores).slice(0, MAX_STORED_SCORES);
+      await saveScores(store, nextScores);
+
+      return json(201, { ok: true });
     }
 
-    const currentScores = await loadScores(store);
-    const mergedScores = upsertTeamScore(currentScores, incoming);
-    const nextScores = sortScores(mergedScores).slice(0, MAX_STORED_SCORES);
-    await saveScores(store, nextScores);
-
-    return json(201, { ok: true });
+    return json(405, { error: 'Method not allowed.' });
+  } catch (error) {
+    const message = error && error.message ? error.message : 'Unexpected scores service error.';
+    return json(500, { error: message });
   }
-
-  return json(405, { error: 'Method not allowed.' });
 };
