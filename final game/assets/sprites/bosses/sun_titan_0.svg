@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <radialGradient id="body_sun_titan_0" cx="50%" cy="36%" r="70%">
+      <stop offset="0%" stop-color="#ffe3aa" stop-opacity="0.55"/>
+      <stop offset="52%" stop-color="#f4ab4a"/>
+      <stop offset="100%" stop-color="#1b202d"/>
+    </radialGradient>
+    <linearGradient id="edge_sun_titan_0" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe3aa" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="metal_sun_titan_0" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4f7ff" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#8a94ab" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2c3446" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="wing_sun_titan_0" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffe3aa" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#f4ab4a" stop-opacity="0.4"/>
+    </linearGradient>
+    <radialGradient id="fog_sun_titan_0" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#ffe3aa" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#f4ab4a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_sun_titan_0" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <ellipse cx="96" cy="158" rx="52" ry="12" fill="#080b11" opacity="0.35"/>
+
+  <g filter="url(#glow_sun_titan_0)">
+    <path d="M96 28 C 28 34 26 75 40 106 C 52 140 72 142 96 130 C 120 142 140 140 152 106 C 166 65 164 34 96 28 Z" fill="url(#body_sun_titan_0)" stroke="url(#edge_sun_titan_0)" stroke-width="3"/>
+
+    <path d="M58 46 C 72 33 120 23 134 46 L122 70 H70 Z" fill="url(#metal_sun_titan_0)" opacity="0.76"/>
+    <path d="M66 74 C 78 57 114 57 126 74 L118 98 H74 Z" fill="#202737" opacity="0.72"/>
+
+    <ellipse cx="81" cy="74" rx="7" ry="4" fill="#ffffff" transform="scale(1 1) translate(0 1)"/>
+    <ellipse cx="111" cy="74" rx="7" ry="4" fill="#ffffff" transform="scale(1 1) translate(0 1)"/>
+    <circle cx="81" cy="74" r="2" fill="#f4ab4a"/>
+    <circle cx="111" cy="74" r="2" fill="#f4ab4a"/>
+
+    <path d="M72 108 C 78 118 121 118 130 108" stroke="#ffe3aa" stroke-width="3" fill="none" opacity="0.8"/>
+
+    <path d="M78 92 C46 92 20 64 30 44 C46 56 64 74 82 88 Z" fill="url(#wing_sun_titan_0)" opacity="0.82"/>
+    <path d="M114 92 C146 92 172 64 162 44 C146 56 128 74 110 88 Z" fill="url(#wing_sun_titan_0)" opacity="0.82"/>
+    <path d="M96 16 L82 42 H110 Z" fill="#ffe3aa" opacity="0.9"/>
+  </g>
+</svg>

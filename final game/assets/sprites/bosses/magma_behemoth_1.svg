@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <radialGradient id="body_magma_behemoth_1" cx="50%" cy="36%" r="70%">
+      <stop offset="0%" stop-color="#ffd2a8" stop-opacity="0.55"/>
+      <stop offset="52%" stop-color="#e56845"/>
+      <stop offset="100%" stop-color="#1b202d"/>
+    </radialGradient>
+    <linearGradient id="edge_magma_behemoth_1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd2a8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="metal_magma_behemoth_1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4f7ff" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#8a94ab" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2c3446" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="wing_magma_behemoth_1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffd2a8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#e56845" stop-opacity="0.4"/>
+    </linearGradient>
+    <radialGradient id="fog_magma_behemoth_1" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#ffd2a8" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#e56845" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_magma_behemoth_1" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <ellipse cx="96" cy="155" rx="47" ry="12" fill="#080b11" opacity="0.35"/>
+
+  <g filter="url(#glow_magma_behemoth_1)">
+    <path d="M96 25 C 35 31 26 67 40 103 C 52 137 72 139 96 127 C 120 139 140 137 152 103 C 166 67 157 31 96 25 Z" fill="url(#body_magma_behemoth_1)" stroke="url(#edge_magma_behemoth_1)" stroke-width="3"/>
+
+    <path d="M58 38 C 72 25 120 25 134 38 L122 67 H70 Z" fill="url(#metal_magma_behemoth_1)" opacity="0.76"/>
+    <path d="M66 71 C 78 58 114 58 126 71 L118 95 H74 Z" fill="#202737" opacity="0.72"/>
+
+    <ellipse cx="82" cy="69" rx="7" ry="4" fill="#ffffff" transform="scale(1 1.08) translate(0 0)"/>
+    <ellipse cx="110" cy="69" rx="7" ry="4" fill="#ffffff" transform="scale(1 1.08) translate(0 0)"/>
+    <circle cx="82" cy="69" r="2" fill="#e56845"/>
+    <circle cx="110" cy="69" r="2" fill="#e56845"/>
+
+    <path d="M71 105 C 77 115 124 115 133 105" stroke="#ffd2a8" stroke-width="3" fill="none" opacity="0.8"/>
+
+    <path d="M44 87 L28 122 L46 118 L58 93 Z" fill="url(#metal_magma_behemoth_1)" opacity="0.9"/>
+    <path d="M148 87 L164 116 L146 112 L134 93 Z" fill="url(#metal_magma_behemoth_1)" opacity="0.9"/>
+    <path d="M72 111 L120 111 L112 139 L80 139 Z" fill="#2b2f3d" opacity="0.75"/>
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <radialGradient id="body_blood_harbinger_0" cx="50%" cy="36%" r="70%">
+      <stop offset="0%" stop-color="#ffd0dc" stop-opacity="0.55"/>
+      <stop offset="52%" stop-color="#c74b66"/>
+      <stop offset="100%" stop-color="#1b202d"/>
+    </radialGradient>
+    <linearGradient id="edge_blood_harbinger_0" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd0dc" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="metal_blood_harbinger_0" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4f7ff" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#8a94ab" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2c3446" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="wing_blood_harbinger_0" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffd0dc" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#c74b66" stop-opacity="0.4"/>
+    </linearGradient>
+    <radialGradient id="fog_blood_harbinger_0" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#ffd0dc" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#c74b66" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_blood_harbinger_0" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <ellipse cx="96" cy="158" rx="51" ry="12" fill="#080b11" opacity="0.35"/>
+
+  <g filter="url(#glow_blood_harbinger_0)">
+    <path d="M96 28 C 29 34 26 74 40 106 C 52 140 72 142 96 130 C 120 142 140 140 152 106 C 166 66 163 34 96 28 Z" fill="url(#body_blood_harbinger_0)" stroke="url(#edge_blood_harbinger_0)" stroke-width="3"/>
+
+    <path d="M58 46 C 72 32 120 24 134 46 L122 70 H70 Z" fill="url(#metal_blood_harbinger_0)" opacity="0.76"/>
+    <path d="M66 74 C 78 60 114 60 126 74 L118 98 H74 Z" fill="#202737" opacity="0.72"/>
+
+    <ellipse cx="83" cy="73" rx="7" ry="4" fill="#ffffff" transform="scale(1 1) translate(0 1)"/>
+    <ellipse cx="109" cy="73" rx="7" ry="4" fill="#ffffff" transform="scale(1 1) translate(0 1)"/>
+    <circle cx="83" cy="73" r="2" fill="#c74b66"/>
+    <circle cx="109" cy="73" r="2" fill="#c74b66"/>
+
+    <path d="M73 108 C 79 118 123 118 132 108" stroke="#ffd0dc" stroke-width="3" fill="none" opacity="0.8"/>
+
+    <path d="M48 94 C34 126 36 146 54 156" fill="none" stroke="#ffd0dc" stroke-width="6" stroke-linecap="round" opacity="0.58"/>
+    <path d="M144 94 C158 126 156 146 138 156" fill="none" stroke="#ffd0dc" stroke-width="6" stroke-linecap="round" opacity="0.58"/>
+    <ellipse cx="96" cy="120" rx="46" ry="32" fill="url(#fog_blood_harbinger_0)" opacity="0.5"/>
+  </g>
+</svg>

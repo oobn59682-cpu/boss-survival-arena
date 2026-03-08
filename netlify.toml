@@ -1,0 +1,57 @@
+[build]
+  publish = "final game"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["@netlify/blobs"]
+
+[[redirects]]
+  from = "/api/scores"
+  to = "/.netlify/functions/scores"
+  status = 200
+
+[[redirects]]
+  from = "/api/scores/"
+  to = "/.netlify/functions/scores"
+  status = 200
+
+[[redirects]]
+  from = "/_functions/scores"
+  to = "/.netlify/functions/scores"
+  status = 200
+
+[[redirects]]
+  from = "/_functions/scores/"
+  to = "/.netlify/functions/scores"
+  status = 200
+
+[[redirects]]
+  from = "/api/team"
+  to = "/.netlify/functions/team"
+  status = 200
+
+[[redirects]]
+  from = "/api/team/"
+  to = "/.netlify/functions/team"
+  status = 200
+
+[[redirects]]
+  from = "/_functions/team"
+  to = "/.netlify/functions/team"
+  status = 200
+
+[[redirects]]
+  from = "/_functions/team/"
+  to = "/.netlify/functions/team"
+  status = 200
+
+[[redirects]]
+  from = "/play"
+  to = "/play.html"
+  status = 200
+
+[[redirects]]
+  from = "/leaderboard"
+  to = "/leaderboard.html"
+  status = 200

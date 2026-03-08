@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <radialGradient id="body_venom_archon_2" cx="50%" cy="36%" r="70%">
+      <stop offset="0%" stop-color="#d7ffe1" stop-opacity="0.55"/>
+      <stop offset="52%" stop-color="#4fb86f"/>
+      <stop offset="100%" stop-color="#1b202d"/>
+    </radialGradient>
+    <linearGradient id="edge_venom_archon_2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d7ffe1" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="metal_venom_archon_2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4f7ff" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#8a94ab" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2c3446" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="wing_venom_archon_2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d7ffe1" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#4fb86f" stop-opacity="0.4"/>
+    </linearGradient>
+    <radialGradient id="fog_venom_archon_2" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#d7ffe1" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#4fb86f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_venom_archon_2" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <ellipse cx="96" cy="160" rx="51" ry="12" fill="#080b11" opacity="0.35"/>
+
+  <g filter="url(#glow_venom_archon_2)">
+    <path d="M96 30 C 31 36 26 69 40 108 C 52 142 72 144 96 132 C 120 144 140 142 152 108 C 166 75 161 36 96 30 Z" fill="url(#body_venom_archon_2)" stroke="url(#edge_venom_archon_2)" stroke-width="3"/>
+
+    <path d="M58 44 C 72 27 120 33 134 44 L122 72 H70 Z" fill="url(#metal_venom_archon_2)" opacity="0.76"/>
+    <path d="M66 76 C 78 64 114 64 126 76 L118 100 H74 Z" fill="#202737" opacity="0.72"/>
+
+    <ellipse cx="84" cy="75" rx="7" ry="4" fill="#ffffff" transform="scale(1 0.78) translate(0 1)"/>
+    <ellipse cx="108" cy="75" rx="7" ry="4" fill="#ffffff" transform="scale(1 0.78) translate(0 1)"/>
+    <circle cx="84" cy="75" r="2" fill="#4fb86f"/>
+    <circle cx="108" cy="75" r="2" fill="#4fb86f"/>
+
+    <path d="M73 110 C 79 120 124 120 134 110" stroke="#d7ffe1" stroke-width="3" fill="none" opacity="0.8"/>
+
+    <path d="M52 110 C28 130 38 160 80 164 C116 162 136 146 146 122" fill="none" stroke="url(#edge_venom_archon_2)" stroke-width="8" stroke-linecap="round" opacity="0.88"/>
+    <path d="M82 66 L60 42 L74 80 Z" fill="#d7ffe1" opacity="0.65"/>
+    <path d="M110 66 L132 50 L118 80 Z" fill="#d7ffe1" opacity="0.65"/>
+  </g>
+</svg>

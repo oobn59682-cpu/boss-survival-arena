@@ -1,0 +1,10 @@
+/api/scores /.netlify/functions/scores 200
+/api/scores/ /.netlify/functions/scores 200
+/_functions/scores /.netlify/functions/scores 200
+/_functions/scores/ /.netlify/functions/scores 200
+/api/team /.netlify/functions/team 200
+/api/team/ /.netlify/functions/team 200
+/_functions/team /.netlify/functions/team 200
+/_functions/team/ /.netlify/functions/team 200
+/play /play.html 200
+/leaderboard /leaderboard.html 200

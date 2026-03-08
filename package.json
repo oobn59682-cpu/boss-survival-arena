@@ -1,0 +1,12 @@
+{
+  "name": "boss-survival-arena-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root deploy config for Boss Survival Arena",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

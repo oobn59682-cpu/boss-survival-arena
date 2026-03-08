@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <radialGradient id="body_ember_colossus_0" cx="50%" cy="36%" r="70%">
+      <stop offset="0%" stop-color="#ffd4a8" stop-opacity="0.55"/>
+      <stop offset="52%" stop-color="#ff7a5a"/>
+      <stop offset="100%" stop-color="#1b202d"/>
+    </radialGradient>
+    <linearGradient id="edge_ember_colossus_0" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd4a8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="metal_ember_colossus_0" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4f7ff" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#8a94ab" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2c3446" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="wing_ember_colossus_0" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffd4a8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ff7a5a" stop-opacity="0.4"/>
+    </linearGradient>
+    <radialGradient id="fog_ember_colossus_0" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#ffd4a8" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#ff7a5a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_ember_colossus_0" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <ellipse cx="96" cy="158" rx="47" ry="12" fill="#080b11" opacity="0.35"/>
+
+  <g filter="url(#glow_ember_colossus_0)">
+    <path d="M96 28 C 32 34 26 71 40 106 C 52 140 72 142 96 130 C 120 142 140 140 152 106 C 166 69 160 34 96 28 Z" fill="url(#body_ember_colossus_0)" stroke="url(#edge_ember_colossus_0)" stroke-width="3"/>
+
+    <path d="M58 44 C 72 29 120 27 134 44 L122 70 H70 Z" fill="url(#metal_ember_colossus_0)" opacity="0.76"/>
+    <path d="M66 74 C 78 59 114 59 126 74 L118 98 H74 Z" fill="#202737" opacity="0.72"/>
+
+    <ellipse cx="85" cy="72" rx="7" ry="4" fill="#ffffff" transform="scale(1 1) translate(0 1)"/>
+    <ellipse cx="107" cy="72" rx="7" ry="4" fill="#ffffff" transform="scale(1 1) translate(0 1)"/>
+    <circle cx="85" cy="72" r="2" fill="#ff7a5a"/>
+    <circle cx="107" cy="72" r="2" fill="#ff7a5a"/>
+
+    <path d="M71 108 C 77 118 125 118 134 108" stroke="#ffd4a8" stroke-width="3" fill="none" opacity="0.8"/>
+
+    <path d="M44 90 L28 122 L46 118 L58 96 Z" fill="url(#metal_ember_colossus_0)" opacity="0.9"/>
+    <path d="M148 90 L164 122 L146 118 L134 96 Z" fill="url(#metal_ember_colossus_0)" opacity="0.9"/>
+    <path d="M72 114 L120 114 L112 142 L80 142 Z" fill="#2b2f3d" opacity="0.75"/>
+  </g>
+</svg>

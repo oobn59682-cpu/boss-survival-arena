@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="150" viewBox="0 0 170 150">
+  <ellipse cx="85" cy="136" rx="32" ry="9" fill="#090d16" opacity="0.34"/>
+  <path d="M62 20h46v16H62z" fill="#7d8ad1"/>
+  <rect x="54" y="36" width="62" height="18" rx="8" fill="#5f6cb8"/>
+  <path d="M46 53h78l10 58H36z" fill="#4f5aa1"/>
+  <path d="M56 66h58l6 40H50z" fill="#414a87"/>
+  <rect x="67" y="55" width="8" height="4" fill="#eef4ff"/>
+  <rect x="95" y="55" width="8" height="4" fill="#eef4ff"/>
+  <rect x="40" y="62" width="6" height="34" fill="#ced8ff"/>
+  <rect x="124" y="62" width="6" height="34" fill="#ced8ff"/>
+</svg>

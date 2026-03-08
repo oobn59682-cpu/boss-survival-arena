@@ -1,0 +1,12 @@
+{
+  "name": "boss-survival-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Boss Survival Arena with global Netlify leaderboard",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <radialGradient id="body_crystal_overlord_0" cx="50%" cy="36%" r="70%">
+      <stop offset="0%" stop-color="#e8fbff" stop-opacity="0.55"/>
+      <stop offset="52%" stop-color="#79c4de"/>
+      <stop offset="100%" stop-color="#1b202d"/>
+    </radialGradient>
+    <linearGradient id="edge_crystal_overlord_0" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8fbff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="metal_crystal_overlord_0" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4f7ff" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#8a94ab" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2c3446" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="wing_crystal_overlord_0" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e8fbff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#79c4de" stop-opacity="0.4"/>
+    </linearGradient>
+    <radialGradient id="fog_crystal_overlord_0" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#e8fbff" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#79c4de" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow_crystal_overlord_0" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <ellipse cx="96" cy="158" rx="47" ry="12" fill="#080b11" opacity="0.35"/>
+
+  <g filter="url(#glow_crystal_overlord_0)">
+    <path d="M96 28 C 27 34 26 74 40 106 C 52 140 72 142 96 130 C 120 142 140 140 152 106 C 166 66 165 34 96 28 Z" fill="url(#body_crystal_overlord_0)" stroke="url(#edge_crystal_overlord_0)" stroke-width="3"/>
+
+    <path d="M58 43 C 72 32 120 24 134 43 L122 70 H70 Z" fill="url(#metal_crystal_overlord_0)" opacity="0.76"/>
+    <path d="M66 74 C 78 57 114 57 126 74 L118 98 H74 Z" fill="#202737" opacity="0.72"/>
+
+    <ellipse cx="81" cy="72" rx="7" ry="4" fill="#ffffff" transform="scale(1 1) translate(0 1)"/>
+    <ellipse cx="111" cy="72" rx="7" ry="4" fill="#ffffff" transform="scale(1 1) translate(0 1)"/>
+    <circle cx="81" cy="72" r="2" fill="#79c4de"/>
+    <circle cx="111" cy="72" r="2" fill="#79c4de"/>
+
+    <path d="M71 108 C 77 118 122 118 131 108" stroke="#e8fbff" stroke-width="3" fill="none" opacity="0.8"/>
+
+    <path d="M56 96 L34 122 L56 146 L78 122 Z" fill="url(#metal_crystal_overlord_0)" opacity="0.92"/>
+    <path d="M132 92 L154 112 L138 128 L120 104 Z" fill="url(#metal_crystal_overlord_0)" opacity="0.92"/>
+    <path d="M70 114 H122 L114 148 H78 Z" fill="#252a36" opacity="0.8"/>
+    <path d="M96 94 V150" stroke="#e8fbff" stroke-width="3" opacity="0.72"/>
+  </g>
+</svg>
